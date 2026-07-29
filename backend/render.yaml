@@ -1,0 +1,42 @@
+# ==========================================================
+# Blueprint de Render — despliega la API + base de datos PostgreSQL
+# En Render: New + → Blueprint → conecta el repo (Render detecta este archivo)
+# ==========================================================
+services:
+  - type: web
+    name: sena-permisos-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    # Deriva el esquema PostgreSQL desde el de SQLite, genera el cliente y crea las tablas
+    buildCommand: >-
+      npm install &&
+      node scripts/make-pg-schema.mjs &&
+      npx prisma generate --schema=prisma/schema.pg.prisma &&
+      npx prisma db push --schema=prisma/schema.pg.prisma
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sena-permisos-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      # Contraseña inicial de las cuentas demo (cámbiala tras el primer ingreso)
+      - key: SEED_ADMIN_PASSWORD
+        value: Sena.2025*
+      # Pega aquí la URL de tu frontend en Vercel (p. ej. https://sena-permisos.vercel.app)
+      - key: CORS_ORIGIN
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+
+databases:
+  - name: sena-permisos-db
+    plan: free
+    databaseName: sena_permisos

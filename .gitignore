@@ -1,0 +1,21 @@
+# Dependencias
+node_modules
+**/node_modules
+
+# Builds
+dist
+**/dist
+.vite
+**/.vite
+
+# Entorno
+.env
+**/.env
+.env.local
+
+# Artefactos sueltos de compilación en la raíz (ignorar)
+/src
+
+# Sistema
+.DS_Store
+*.log

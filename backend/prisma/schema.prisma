@@ -1,0 +1,112 @@
+// ==========================================================
+// Esquema de base de datos — SENA Gestión de Permisos
+// Motor: SQLite (local, sin servidor) · ORM: Prisma
+// Nota: los roles y estados se guardan como texto validado en la app (Zod),
+//       de modo que el esquema es portable también a PostgreSQL.
+// ==========================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  nombre       String
+  correo       String   @unique
+  passwordHash String
+  rol          String   @default("instructor") // instructor | administrativo | admin
+  documento    String   @unique
+  cargo        String?
+  avatarUrl    String?
+  activo       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  permisos       Permiso[]      @relation("SolicitantePermisos")
+  revisados      Permiso[]      @relation("RevisorPermisos")
+  auditLogs      AuditLog[]
+  notificaciones Notification[]
+
+  @@index([rol])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  titulo    String
+  mensaje   String
+  tipo      String   @default("info") // info | success | danger
+  leida     Boolean  @default(false)
+  enlace    String?
+  createdAt DateTime @default(now())
+
+  usuario   User   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  usuarioId String
+
+  @@index([usuarioId])
+  @@index([leida])
+}
+
+model Permiso {
+  id          String   @id @default(cuid())
+  codigo      String   @unique
+  documento   String
+  nombre      String
+  tipoUsuario String // aprendiz | instructor | administrativo | admin
+  tipo        String   @default("personal") // salud | calamidad | academico | personal | laboral
+  fechaInicio DateTime
+  fechaFin    DateTime
+  motivo      String
+  estado      String   @default("pendiente") // pendiente | aprobado | rechazado
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  solicitante   User   @relation("SolicitantePermisos", fields: [solicitanteId], references: [id], onDelete: Cascade)
+  solicitanteId String
+
+  revisadoPor        User?     @relation("RevisorPermisos", fields: [revisadoPorId], references: [id], onDelete: SetNull)
+  revisadoPorId      String?
+  revisadoEn         DateTime?
+  comentarioRevision String?
+
+  adjuntos Adjunto[]
+
+  @@index([estado])
+  @@index([solicitanteId])
+  @@index([createdAt])
+}
+
+model Adjunto {
+  id            String   @id @default(cuid())
+  nombre        String
+  nombreArchivo String // nombre en disco (aleatorio)
+  mime          String
+  size          Int
+  createdAt     DateTime @default(now())
+
+  permiso   Permiso @relation(fields: [permisoId], references: [id], onDelete: Cascade)
+  permisoId String
+
+  @@index([permisoId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  entity    String
+  entityId  String?
+  details   String? // JSON serializado como texto
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  actor   User?   @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorId String?
+
+  @@index([createdAt])
+  @@index([entity])
+}
