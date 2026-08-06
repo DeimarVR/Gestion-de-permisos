@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { Mail, Lock, Eye, EyeOff, ShieldCheck, LayoutDashboard, FileCheck2 } from 'lucide-react'
 import SenaLogo from '../components/SenaLogo.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
@@ -53,7 +53,7 @@ export default function Login() {
             permisos SENA
           </h1>
           <p>
-            Solicita, controla y aprueba permisos de aprendices, instructores y personal
+            Solicita, controla y aprueba permisos de instructores y personal
             administrativo desde un solo lugar. Rápido, transparente y confiable.
           </p>
 

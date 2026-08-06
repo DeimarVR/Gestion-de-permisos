@@ -92,7 +92,7 @@ export default function Dashboard() {
       icon: FileStack,
       color: '#39a900',
       bg: '#eaf7e1',
-      trend: '+12%',
+      trend: null,
       up: true,
     },
     {
@@ -119,7 +119,7 @@ export default function Dashboard() {
       icon: XCircle,
       color: '#d64545',
       bg: '#fdeaea',
-      trend: '-3%',
+      trend: null,
       up: false,
     },
   ]
@@ -157,10 +157,12 @@ export default function Dashboard() {
               <div className="stat-ico" style={{ background: c.bg, color: c.color }}>
                 <c.icon size={22} />
               </div>
-              <span className={`stat-trend ${c.up ? 'trend-up' : 'trend-down'}`}>
-                {c.up ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
-                {c.trend}
-              </span>
+              {c.trend && (
+                <span className={`stat-trend ${c.up ? 'trend-up' : 'trend-down'}`}>
+                  {c.up ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
+                  {c.trend}
+                </span>
+              )}
             </div>
             <div>
               <div className="stat-value">{c.value}</div>

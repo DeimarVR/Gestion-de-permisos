@@ -90,7 +90,7 @@ export default function Cuenta() {
             <User size={19} style={{ color: 'var(--sena-green)' }} /> Datos del perfil
           </h2>
           <p className="muted" style={{ fontSize: '0.88rem', marginBottom: 20 }}>
-            Puedes actualizar tu nombre y tu foto. La ficha, el cargo y el rol los asigna la administración.
+            Puedes actualizar tu nombre y tu foto. El cargo y el rol los asigna la administración.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 22 }}>
@@ -115,7 +115,7 @@ export default function Cuenta() {
               <input className="input" value={nombre} onChange={(e) => setNombre(e.target.value)} />
             </div>
             <div className="full">
-              <label style={lbl}>Cargo / Ficha</label>
+              <label style={lbl}>Cargo</label>
               <input className="input" value={user?.cargo || 'No asignado'} disabled style={ro} />
               <div className="field-note">Este dato lo asigna y verifica la administración del SENA.</div>
             </div>

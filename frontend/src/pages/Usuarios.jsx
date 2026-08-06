@@ -212,7 +212,7 @@ function NuevoUsuarioModal({ onClose, onCreated, onError }) {
                 <input className="input" type="password" required value={form.password} onChange={(e) => set('password', e.target.value)} placeholder="Mín. 8, mayús, minús y número" />
               </div>
               <div className="full">
-                <label style={lbl}>Cargo / Ficha (opcional)</label>
+                <label style={lbl}>Cargo (opcional)</label>
                 <input className="input" value={form.cargo} onChange={(e) => set('cargo', e.target.value)} />
               </div>
             </div>

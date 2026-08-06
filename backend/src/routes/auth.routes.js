@@ -6,7 +6,7 @@ import { signToken } from '../utils/jwt.js'
 import { validate } from '../middleware/validate.js'
 import { authenticate } from '../middleware/auth.js'
 import { asyncHandler, AppError } from '../middleware/errorHandler.js'
-import { loginSchema, registerSchema, changePasswordSchema, updateProfileSchema } from '../validators/schemas.js'
+import { loginSchema, changePasswordSchema, updateProfileSchema } from '../validators/schemas.js'
 import { uploadAvatar } from '../middleware/upload.js'
 import { logAudit } from '../utils/audit.js'
 

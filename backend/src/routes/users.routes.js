@@ -46,7 +46,7 @@ router.post(
     const { nombre, correo, documento, password, rol, cargo } = req.body
     const passwordHash = await bcrypt.hash(password, 12)
     const user = await prisma.user.create({
-      data: { nombre, correo, documento, passwordHash, rol: rol || 'aprendiz', cargo: cargo || null },
+      data: { nombre, correo, documento, passwordHash, rol: rol || 'instructor', cargo: cargo || null },
     })
     await logAudit({ actorId: req.user.id, action: 'CREAR_USUARIO', entity: 'User', entityId: user.id, details: { correo, rol: user.rol }, req })
     res.status(201).json({ usuario: publicUser(user) })
@@ -60,6 +60,10 @@ router.patch(
   asyncHandler(async (req, res) => {
     if (req.params.id === req.user.id && req.body.activo === false) {
       throw new AppError('No puedes desactivar tu propia cuenta.', 400, 'SELF_DEACTIVATE')
+    }
+    // Evita que la directora se cambie el rol a sí misma y deje el sistema sin administrador
+    if (req.params.id === req.user.id && req.body.rol && req.body.rol !== req.user.rol) {
+      throw new AppError('No puedes cambiar tu propio rol.', 400, 'SELF_ROLE_CHANGE')
     }
     const user = await prisma.user.update({
       where: { id: req.params.id },

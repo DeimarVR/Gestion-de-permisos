@@ -17,7 +17,6 @@ import {
   XCircle,
   Info,
   CalendarDays,
-  Building2,
 } from 'lucide-react'
 import SenaLogo from './SenaLogo.jsx'
 import Avatar from './Avatar.jsx'
@@ -34,7 +33,6 @@ const PAGE_META = {
   '/reportes': { title: 'Reportes e indicadores', sub: 'Métricas y exportación de datos' },
   '/cuenta': { title: 'Mi cuenta', sub: 'Perfil y seguridad' },
   '/calendario': { title: 'Calendario de permisos', sub: 'Permisos aprobados por día' },
-  '/estructura': { title: 'Estructura de formación', sub: 'Centros, programas y fichas' },
 }
 
 const NOTI_ICON = { success: CheckCircle2, danger: XCircle, info: Info }

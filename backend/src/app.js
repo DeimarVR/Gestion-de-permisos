@@ -83,7 +83,9 @@ export function createApp() {
   app.use('/api/notificaciones', notificationsRoutes)
   app.use('/api', publicRoutes)
 
-  // Servir archivos adjuntos de forma controlada (requiere autenticación en la ruta)
+  // Sirve los archivos subidos. Nota: son públicos por URL (con nombre aleatorio
+  // de 32 hex como ofuscación). Para datos sensibles en producción, migrar a
+  // almacenamiento en la nube con URLs firmadas (Cloudinary/S3).
   app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')))
 
   // ---------- 404 + manejador de errores ----------
